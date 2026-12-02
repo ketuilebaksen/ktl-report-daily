@@ -101,6 +101,48 @@ jobs:
           done
           gh release download music -R "$MUSIC_REPO" -D work/music || echo "no music release"
           gh release download photos -R "$MEDIA_REPO" -D work/photos || echo "no photos release"
+          # ---- BROLL RELEASE'LERINDEKI FOTOGRAFLAR ---------------------------
+          # Oyuncu fotograflari bazen photos release'ine, bazen dogrudan broll /
+          # broll2 / broll3 icine yukleniyor. assemble.py work/broll altinda sadece
+          # video uzantilarini tariyor, yani oraya atilan jpg'ler sessizce yok
+          # sayiliyordu. Burada butun broll etiketleri fotograf icin de taranip
+          # bulunanlar work/photos altina iniyor.
+          mkdir -p work/photos
+          : > work/photo_list.txt
+          pb_tags="$broll_tags"
+          for tag in $pb_tags; do
+            gh release view "$tag" -R "$MEDIA_REPO" --json assets \
+               -q '.assets[].name' 2>/dev/null \
+            | while read -r name; do
+                case "$name" in
+                  *.jpg|*.JPG|*.jpeg|*.JPEG|*.png|*.PNG|*.webp|*.WEBP)
+                    printf '%s\t%s\n' "$tag" "$name" >> work/photo_list.txt ;;
+                esac
+              done
+          done
+          n_photo=$(wc -l < work/photo_list.txt)
+          if [ "$n_photo" -gt 0 ]; then
+            echo "BROLL ICINDE FOTOGRAF: $n_photo dosya -> work/photos"
+            export GH_TOKEN
+            dl_photo() {
+              tag=${1%%$'\t'*}; file=${1#*$'\t'}
+              [ -n "$file" ] || return 0
+              pat=$(printf '%s' "$file" | sed 's/[][*?\\]/\\&/g')
+              gh release download "$tag" -R "$MEDIA_REPO" -p "$pat" \
+                -D work/photos --clobber >/dev/null 2>&1 \
+                || echo "foto indirilemedi: $tag / $file"
+            }
+            export -f dl_photo
+            tr '\n' '\0' < work/photo_list.txt \
+              | xargs -0 -P 8 -I{} bash -c 'dl_photo "$@"' _ {}
+          fi
+          # Stok klasorune dusmus resimler: assemble.py work/broll altinda sadece
+          # video uzantilarini tariyor, oradaki jpg'ler yok sayilirdi.
+          find work/broll -type f \( -iname '*.jpg' -o -iname '*.jpeg' \
+               -o -iname '*.png' -o -iname '*.webp' \) \
+               -exec mv -f {} work/photos/ \; 2>/dev/null || true
+          echo "toplam fotograf: $(find work/photos -type f 2>/dev/null | wc -l)"
+          # ---- BROLL FOTOGRAFLARI SONU ---------------------------------------
           python3 scripts/photos.py content/current/script.json || echo "auto photos skipped"
 
       - name: Visuals
