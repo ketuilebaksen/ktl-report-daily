@@ -3,7 +3,6 @@
   "outro_tag": "BROWNS NEWS EVERY DAY",
   "editorial": "news",
   "clip_offset": 53,
-
   "team": "Cleveland Browns",
   "nickname": "Browns",
   "league": "NFL",
@@ -12,33 +11,70 @@
   "sources": "ESPN, NFL.com, Cleveland.com, Dawgs By Nature, Pro Football Talk, The Athletic, Browns Digest",
   "hashtags": "#Browns #NFL #ClevelandBrowns #DawgPound",
   "roster": [
-    "Shedeur Sanders", "Deshaun Watson", "Dillon Gabriel",
-    "Quinshon Judkins", "Jerome Ford",
-    "Jerry Jeudy", "Cedric Tillman", "KC Concepcion", "Denzel Boston",
-    "Harold Fannin Jr.", "David Njoku",
-    "Elgton Jenkins", "Tytus Howard", "Zion Johnson", "Teven Jenkins",
-    "Spencer Fano", "Wyatt Teller", "Dawand Jones",
-    "Jared Verse", "Mason Graham", "Dalvin Tomlinson", "Mike Hall Jr.",
-    "Denzel Ward", "Martin Emerson", "Grant Delpit",
-    "Emmanuel McNeil-Warren", "Carson Schwesinger",
-    "Todd Monken", "Andrew Berry", "Jimmy Haslam"
+    "Shedeur Sanders",
+    "Deshaun Watson",
+    "Dillon Gabriel",
+    "Quinshon Judkins",
+    "Jerome Ford",
+    "Jerry Jeudy",
+    "Cedric Tillman",
+    "KC Concepcion",
+    "Denzel Boston",
+    "Harold Fannin Jr.",
+    "David Njoku",
+    "Elgton Jenkins",
+    "Tytus Howard",
+    "Zion Johnson",
+    "Teven Jenkins",
+    "Spencer Fano",
+    "Wyatt Teller",
+    "Dawand Jones",
+    "Jared Verse",
+    "Mason Graham",
+    "Dalvin Tomlinson",
+    "Mike Hall Jr.",
+    "Denzel Ward",
+    "Martin Emerson",
+    "Grant Delpit",
+    "Emmanuel McNeil-Warren",
+    "Carson Schwesinger",
+    "Todd Monken",
+    "Andrew Berry",
+    "Jimmy Haslam"
   ],
-
   "tts_engine": "eleven",
   "eleven_voice_id": "S9UjcNYIwfBOtZiDnIQT",
-
   "palette": {
-    "primary": [255, 60, 0],
-    "secondary": [49, 29, 0],
-    "ink": [16, 10, 4]
+    "primary": [
+      255,
+      60,
+      0
+    ],
+    "secondary": [
+      49,
+      29,
+      0
+    ],
+    "ink": [
+      16,
+      10,
+      4
+    ]
   },
-
   "hook_cut": 2.8,
   "body_cut": 3.4,
   "photo_zoom": 0.08,
-  "overlay_kinds": ["speech", "lower3", "comic", "chat"],
+  "overlay_kinds": [
+    "speech",
+    "lower3",
+    "comic",
+    "chat"
+  ],
   "overlay_every_sec": 25,
   "bounce": true,
-
-  "thumb_engine": "none"
+  "thumb_engine": "none",
+  "popups": false,
+  "hook_pages": false,
+  "intro": false,
+  "outro": false
 }
