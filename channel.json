@@ -95,8 +95,10 @@
       "title",
       "player",
       "stat",
+      "score",
       "punch"
-    ]
+    ],
+    "placement": "vary"
   },
   "roles": {
     "Todd Monken": "Head Coach",
